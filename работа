@@ -1,0 +1,74 @@
+#include <stdio.h>
+
+void printFilledQuarter(int mapSize, int quarterSize, char texture) {
+    for (int i = 0; i < mapSize; i++) {
+        for (int j = 0; j < mapSize; j++) {
+            if (i >= mapSize - quarterSize && j >= mapSize - quarterSize) {
+                printf("%c ", texture);
+            }
+            else {
+                printf(". ");
+            }
+        }
+        printf("\n");
+    }
+}
+
+void printEmptyQuarter(int mapSize, int quarterSize, char texture) {
+    for (int i = 0; i < mapSize; i++) {
+        for (int j = 0; j < mapSize; j++) {
+            if (i >= mapSize - quarterSize && j >= mapSize - quarterSize) {
+                if (i == mapSize - quarterSize || j == mapSize - quarterSize ||
+                    i == mapSize - 1 || j == mapSize - 1) {
+                    printf("%c ", texture);
+                }
+                else {
+                    printf(". ");
+                }
+            }
+            else {
+                printf(". ");
+            }
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+    int mapSize;
+    int quarterSize;
+    int type;
+    char texture;
+
+    // Сначала определяем размер карты
+    printf("[ + ] Введите размер карты: ");
+    scanf("%d", &mapSize);
+
+    printf("\n[ + ] Фигура: \"Четверть квадрата\"\n\n");
+    printf("[ 1 ] Заполненный\n");
+    printf("[ 2 ] Пустой\n\n");
+    printf("[ + ] Выберите тип: ");
+    scanf("%d", &type);
+
+    printf("\n[ + ] Размер четверти:\t");
+    scanf("%d", &quarterSize);
+
+    printf("\n[ + ] Текстура:\t");
+    scanf(" %c", &texture);
+
+    printf("\n[ + ] Результат:\n\n");
+
+    // Масштабируем четверть относительно размера карты
+    if (quarterSize > mapSize) {
+        quarterSize = mapSize;
+    }
+
+    if (type == 1) {
+        printFilledQuarter(mapSize, quarterSize, texture);
+    }
+    else if (type == 2) {
+        printEmptyQuarter(mapSize, quarterSize, texture);
+    }
+
+    return 0;
+}
